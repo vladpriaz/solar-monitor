@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.json">
+<title>Solar Monitor</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--muted:#91a1b8;--text:#edf4ff;--green:#32d399;--blue:#52a8ff;--yellow:#f6c453;--line:#26364d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px calc(78px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}h1{font-size:23px;margin:0}small,.muted{color:var(--muted)}.pill{font-size:11px;border:1px solid #6b5425;color:var(--yellow);padding:5px 8px;border-radius:20px}
+.flow{background:radial-gradient(circle at 50% 35%,#203b56,#131e30 70%);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.flowgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;text-align:center}.node{background:#1b2b40;border:1px solid #30445e;border-radius:14px;padding:11px 5px;min-height:74px}.node b{display:block;font-size:17px;margin-top:5px}.node span{font-size:11px;color:var(--muted)}.inv{grid-column:2;background:#1a3550;border-color:#32648c}.house{grid-column:3;grid-row:2}.gridnode{grid-column:1;grid-row:2}.pv{grid-column:2;grid-row:1}.bat{grid-column:1;grid-row:3}.arrows{grid-column:2;grid-row:2;color:var(--green);font-size:22px;align-self:center}.sub{display:flex;justify-content:space-between;margin:12px 2px 0;font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.label{font-size:12px;color:var(--muted)}.value{font-size:23px;font-weight:700;margin:5px 0}.unit{font-size:12px;color:var(--muted);font-weight:500}.section{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 9px}.section h2{font-size:17px;margin:0}.battery{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px}.btop{display:flex;justify-content:space-between;align-items:center}.soc{font-size:24px;color:var(--green);font-weight:750}.bar{height:8px;background:#26364d;border-radius:9px;margin:11px 0;overflow:hidden}.bar i{display:block;height:100%;width:98%;background:linear-gradient(90deg,#17a979,#54e6ad);border-radius:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{font-size:12px;color:var(--muted)}.stats b{display:block;color:var(--text);font-size:14px;margin-top:3px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#101a2bed;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}button{border:0;background:transparent;color:var(--muted);font:inherit;padding:5px 8px}button.active{color:var(--green)}.tabpage{display:none}.tabpage.active{display:block}.chart{width:100%;height:180px;background:#101a2b;border-radius:12px}.note{font-size:11px;color:var(--yellow);line-height:1.4;margin-top:10px}.big{font-size:30px;font-weight:800}.settingsrow{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+</style></head>
+<body>
+<header><div><h1>Solar Monitor</h1><small>ANENJI · MUST LiFePO₄</small></div><span class="pill">ДЕМО-ДАННЫЕ</span></header>
+<main>
+<section id="home" class="tabpage active">
+<div class="flow">
+<div class="flowgrid">
+<div class="node pv"><span>☀ СОЛНЕЧНЫЕ ПАНЕЛИ</span><b>0 W</b></div>
+<div class="node inv"><span>ИНВЕРТОР</span><b>6,2 kW</b></div>
+<div class="node gridnode"><span>⚡ СЕТЬ</span><b>335 W</b></div>
+<div class="arrows">↔</div>
+<div class="node house"><span>⌂ НАГРУЗКА</span><b>312 W</b></div>
+<div class="node bat"><span>▰ АКБ</span><b>98%</b></div>
+</div><div class="sub"><span>Потоки энергии — демонстрация</span><span>Обновление: —</span></div>
+</div>
+<div class="cards">
+<div class="card"><div class="label">Напряжение сети</div><div class="value">198,6 <span class="unit">V</span></div></div>
+<div class="card"><div class="label">Частота сети</div><div class="value">50,01 <span class="unit">Hz</span></div></div>
+<div class="card"><div class="label">Напряжение АКБ</div><div class="value">52,33 <span class="unit">V</span></div></div>
+<div class="card"><div class="label">Ток АКБ</div><div class="value">−31,3 <span class="unit">A</span></div></div>
+<div class="card"><div class="label">Напряжение PV</div><div class="value">12,4 <span class="unit">V</span></div></div>
+<div class="card"><div class="label">Мощность PV</div><div class="value">0 <span class="unit">W</span></div></div>
+</div>
+<div class="section"><h2>Аккумуляторы</h2><span class="muted">2 × 5,12 кВт·ч</span></div>
+<div class="battery"><div class="btop"><b>MUST №1 · Master</b><span class="soc">98%</span></div><div class="bar"><i style="width:98%"></i></div><div class="stats"><div>Напряжение<b>52,33 V*</b></div><div>Ток<b>—</b></div><div>Температура<b>—</b></div></div></div>
+<div class="battery"><div class="btop"><b>MUST №2 · Slave</b><span class="soc">—</span></div><div class="bar"><i style="width:0%"></i></div><div class="stats"><div>Напряжение<b>—</b></div><div>Ток<b>—</b></div><div>Температура<b>—</b></div></div></div>
+<p class="note">* Значения на экране — пример по вашим фотографиям. Раздельные показания каждой BMS ещё не подключены и не подтверждены.</p>
+</section>
+<section id="history" class="tabpage">
+<div class="section"><h2>История энергии</h2><span class="muted">Демонстрация</span></div>
+<div class="card"><div class="label">Мощность аккумулятора, кВт</div><canvas class="chart" id="chart" width="650" height="300"></canvas><div class="note">График будет строиться по реальным измерениям после подключения источника данных.</div></div>
+</section>
+<section id="devices" class="tabpage">
+<div class="section"><h2>Оборудование</h2></div>
+<div class="card"><div class="settingsrow"><span>Инвертор</span><b>ANJ-6200W-48V-WIFI</b></div><div class="settingsrow"><span>Аккумуляторы</span><b>2 × MUST LP16-48100R</b></div><div class="settingsrow"><span>Номинальная энергия</span><b>10,24 кВт·ч</b></div><div class="settingsrow"><span>Связь BMS</span><b>RS485 · не проверена приложением</b></div></div>
+</section>
+<section id="settings" class="tabpage">
+<div class="section"><h2>Настройки</h2></div>
+<div class="card"><div class="settingsrow"><span>Режим</span><b>Только чтение</b></div><div class="settingsrow"><span>Источник данных</span><b>Пока не подключён</b></div><div class="settingsrow"><span>Облачная подписка</span><b>Не требуется в целевой схеме</b></div><p class="note">Не меняйте настройки инвертора и BMS через экспериментальное ПО. Сначала проверим безопасное чтение телеметрии.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="home">⌂<br><small>Главная</small></button>
+<button data-tab="history">▥<br><small>Графики</small></button>
+<button data-tab="devices">▣<br><small>Устройства</small></button>
+<button data-tab="settings">⚙<br><small>Настройки</small></button>
+</nav>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabpage').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+const c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.strokeStyle='#31445d';ctx.lineWidth=1;for(let y=30;y<280;y+=60){ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(630,y);ctx.stroke()}ctx.strokeStyle='#32d399';ctx.lineWidth=3;ctx.beginPath();[[35,180],[100,180],[165,177],[230,180],[295,184],[360,180],[425,70],[440,240],[455,145],[490,185],[550,180],[630,180]].forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
